@@ -200,7 +200,9 @@ ideas are welcome in [Discussions](https://github.com/luetzey/who2be/discussions
 
 ### Development setup
 
-For working on the code you need [uv](https://docs.astral.sh/uv/) and Node 22
+For working on the code you need [uv](https://docs.astral.sh/uv/), Python 3.12 or
+newer (`requires-python = ">=3.12"`; uv fetches a matching interpreter if none
+is installed), and Node 22
 (pinned in `.nvmrc` / `mise.toml`, see
 [`CONTRIBUTING.md`](CONTRIBUTING.md#definition-of-done)) in addition to Docker:
 
