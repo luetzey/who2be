@@ -2,7 +2,7 @@
 name = "who2be"
 version = "0.1.0"
 description = "Who2Be — self-hosted AgentDB for versioned persona and playbook management"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { text = "FSL-1.1-Apache-2.0" }
 authors = [{ name = "Yannick Lützenburg", email = "luetzey@gmail.com" }]
 
@@ -56,6 +56,12 @@ embeddings = [
 
 [tool.ruff]
 line-length = 100
+# Bewusst eine Stufe unter `requires-python` (>=3.12): mit "py312" meldet die
+# UP-Gruppe 26 Stellen (UP040/UP046/UP047, PEP-695-Syntax `type X = ...` und
+# Typparameter), deren Fixes ruff selbst als unsicher einstuft — `type`-Aliase
+# werden zur Laufzeit zu `TypeAliasType` und verhalten sich anders. Diese
+# Umstellung ist ein eigener Refactoring-Schritt; bis dahin prueft ruff gegen
+# die 3.11-Syntax, die unter 3.12 unveraendert gueltig ist.
 target-version = "py311"
 src = ["apps/api/src", "apps/mcp/src", "packages/models/src", "packages/billing/src"]
 
@@ -69,7 +75,7 @@ src = ["apps/api/src", "apps/mcp/src", "packages/models/src", "packages/billing/
 select = ["E", "F", "I", "UP", "B", "DTZ"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.12"
 strict = true
 explicit_package_bases = true
 # `scripts` traegt Repo-Werkzeuge (kein ausgeliefertes Paket, kein `src/`-Layout).

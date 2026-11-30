@@ -2,7 +2,7 @@
 name = "who2be-api"
 version = "0.1.0"
 description = "Who2Be FastAPI backend"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { text = "FSL-1.1-Apache-2.0" }
 authors = [{ name = "Yannick Lützenburg", email = "luetzey@gmail.com" }]
 dependencies = [
