@@ -382,3 +382,47 @@ ist wieder eine reine Abwägung über den Inhalt — nicht über den Preis einer
 ⚠️ **Grenze dieses Belegs:** n = 1 Body + 3 Kommentare, und der MCP-Weg war in diesem Lauf nicht
 verfügbar, also ist der Vergleich nicht am selben Tag am selben Objekt gefahren. Die Richtung ist
 belegt, die Ursachenzuschreibung („es war der MCP") ist eine Folgerung.
+
+---
+
+## Nachtrag: der eigene PR ist der sechste Fall — und der Scanner nennt die Ursache selbst
+
+Der PR dieses Protokolls (**#1175**, Kopf `faeeb8b0`) ist um 00:26 UTC auf `audit` rot
+aufgewacht, wie Fund 1 es vorhergesagt hat. **Das Job-Log ist der beste Beleg des ganzen
+Laufs**, weil osv-scanner die abgelaufenen Ausnahmen ungefragt benennt:
+
+```
+Scanned .../apps/web/package-lock.json file and found 700 packages
+Loaded filter from: .../apps/web/osv-scanner.toml
+.../apps/web/osv-scanner.toml has unused ignores:
+ - GHSA-3g3m-2fjr-6pw4
+ - GHSA-g3hv-75wg-m249
+OSV: 3 Eintraege (rc=1)
+  glob@13.0.6       GHSA-3g3m-2fjr-6pw4
+  minimatch@10.2.5  GHSA-g3hv-75wg-m249
+  minimatch@10.2.6  GHSA-g3hv-75wg-m249
+##[error]3 Eintraege
+```
+
+🟢 **„has unused ignores" ist das Werkzeug selbst, nicht unsere Deutung:** beide Einträge aus
+`apps/web/osv-scanner.toml` greifen nicht mehr, und die drei gemeldeten Advisories sind **genau
+die, die sie gedeckt haben**. Die Versionen stimmen mit der lokalen Messung an `main` überein
+(`glob` 13.0.6, `minimatch` 10.2.5 ×7 / 10.2.6 ×1). **#1124 behebt genau diese drei.**
+
+🔴 **Zweiter, unabhängiger Beleg für Fund 2, diesmal auf dem CI-Runner:** im selben Job ist
+Schritt 5 `pip-audit (Python)` **`success`**. Der Runner hat also dieselbe `uv.lock` mit
+`soupsieve 2.10` geprüft und nichts gefunden. **Der markerbedingt blinde Fleck ist keine
+Eigenart dieser Session — er gilt in CI genauso.** Die 9 Definitions-Schritte des Jobs sind
+hier an der Runner-Schrittliste gegengeprüft: `pip-audit` ist Nr. 5 von 21 Einträgen und der
+**4. der neun Definitions-Schritte**; rot ist allein Nr. 10, `OSV-Scan` — der **9. und letzte**
+der Definition.
+
+**Die Zuordnung, nach den Regeln geprüft:** der Diff ist **eine** Markdown-Datei unter
+`.claude/plan/`; der rote Schritt scannt `apps/web/package-lock.json`, das der Diff nicht
+anfasst. **Die Pfadfilterung belegt das unabhängig:** `python`, `web`, `e2e`, `e2e-mobile`,
+`e2e-billing-cloud`, `compose-smoke` und `backup-alarm` stehen alle auf `skipped`. **Ein
+Re-run ist sinnlos** — eine abgelaufene Ausnahme ist keine Flake und fällt beim zweiten Lauf
+zeichengleich aus.
+
+🟢 **Damit ist Fund 1 an sechs Fällen belegt** (#1163, #1171, #1172, #1173, #1174, #1175),
+davon einer — dieser — mit vollständigem Log und der Selbstauskunft des Werkzeugs.
