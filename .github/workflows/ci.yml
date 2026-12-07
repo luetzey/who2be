@@ -138,7 +138,7 @@ jobs:
           # stillschweigend nicht mehr prueft, ist ein leeres Versprechen.
           fetch-depth: 0
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Sync dependencies
         # `--group billing` installiert das optionale Cloud-Billing-Paket, damit
         # dessen Tests + Typecheck laufen. Die Build-Zeit-Isolation (kein Mollie
@@ -261,7 +261,7 @@ jobs:
         working-directory: apps/web
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -437,7 +437,7 @@ jobs:
         run: scripts/ci/compose-pull-retry.sh
       - name: Compose up (build + wait healthy)
         run: docker compose up -d --build --wait --wait-timeout 240
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -514,7 +514,7 @@ jobs:
           docker compose -f docker-compose.yml -f docker-compose.cloud.yml
           -f docker-compose.e2e-cloud.yml
           up -d --build --wait --wait-timeout 240
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -622,7 +622,7 @@ jobs:
         run: scripts/ci/compose-pull-retry.sh
       - name: Compose up (build + wait healthy)
         run: docker compose up -d --build --wait --wait-timeout 240
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -803,7 +803,7 @@ jobs:
           # muss beide Historie da sein, ein flacher Checkout reicht nicht.
           fetch-depth: 0
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: CHANGELOG.md nicht direkt bearbeiten (Fragment-Verfahren)
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -966,14 +966,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Export non-workspace deps
         # Editable Workspace-Members (apps/api, apps/mcp, packages/models)
         # filtern, weil pip-audit fuer sie keinen Hash aufloesen kann.
         run: uv export --format requirements-txt --no-emit-workspace --no-hashes --group billing > /tmp/who2be-reqs.txt
       - name: pip-audit (Python)
         run: uv tool run pip-audit --disable-pip --no-deps -r /tmp/who2be-reqs.txt
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
