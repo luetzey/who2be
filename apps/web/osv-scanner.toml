@@ -6,8 +6,9 @@
 # without an expiry date; when it expires the scan turns red again and the
 # finding has to be re-evaluated with current data.
 #
-# No exceptions are active. glob and minimatch are forced to their fixed
-# majors by the "overrides" block in package.json; the only remaining
-# minimatch@3.1.5 (pinned for eslint-plugin-jsx-a11y, which breaks on 11) is
-# outside the corrected range of GHSA-g3hv-75wg-m249 (>=7.0.0 <11.0.1, OSV
-# record modified 2026-11-04).
+# No exceptions are active. glob, minimatch and tar are forced to fixed
+# versions by the "overrides" block in package.json (glob ^14.0.8,
+# minimatch ^11.0.10, tar ^8.1.4); cross-spawn 7.1.2 sits inside eslint's own
+# range. The only remaining minimatch@3.1.5 (pinned for eslint-plugin-jsx-a11y,
+# which breaks on 11) is outside every minimatch advisory range (OSV data as
+# of 2026-12-07).
