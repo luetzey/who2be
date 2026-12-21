@@ -16,7 +16,7 @@
 #   backup.sh, Stufe 3)
 # Build-Context ist `deploy/hetzner/` (siehe who2be/docker-compose.yml).
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add --no-cache \
       aws-cli \
