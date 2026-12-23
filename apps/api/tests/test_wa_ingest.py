@@ -37,6 +37,7 @@ from who2be_api.services import wa_ingest as wa_ingest_module
 from who2be_api.services.wa_ingest import (
     detect_kind,
     ensure_url_allowed,
+    extract_pdf_text,
     fetch_url,
     reset_ingest_transport,
     set_ingest_transport,
@@ -100,6 +101,24 @@ def test_mini_pdf_ist_pypdf_lesbar() -> None:
     """Selbsttest der Testbasis: pypdf extrahiert den Text des Mini-PDFs."""
     reader = PdfReader(BytesIO(_mini_pdf("Miete August 2026")))
     assert "Miete August 2026" in (reader.pages[0].extract_text() or "")
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        pytest.param(b"%PDF-1.7\n\x00\xff kaputt, kein xref, kein trailer", id="nur-header"),
+        pytest.param(_mini_pdf("Miete August 2026")[:40], id="abgeschnitten"),
+        pytest.param(b"", id="leer"),
+    ],
+)
+def test_extract_pdf_text_kaputte_bytes_ist_422(data: bytes) -> None:
+    """Unlesbare PDF-Bytes → 422 "PDF nicht lesbar." statt einer rohen
+    pypdf-Exception (500). Haelt den breiten ``except`` gegen pypdf-Majors."""
+    with pytest.raises(ApiGateError) as excinfo:
+        extract_pdf_text(data)
+    assert excinfo.value.status == 422
+    assert excinfo.value.reason == "ingest_unsupported"
+    assert excinfo.value.detail == "PDF nicht lesbar."
 
 
 # --- SSRF-Guard (Unit, DB-los) ------------------------------------------------
