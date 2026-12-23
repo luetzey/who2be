@@ -36,7 +36,7 @@ dependencies = [
     "pydantic-settings>=2.0",
     "pyjwt>=2.8",
     # WorkArea-Ingest (ADR-0048): PDF-Text-Extraktion in memory, VOR jedem Write.
-    "pypdf>=5",
+    "pypdf>=7.2.0",
     "python-multipart>=0.0.9",
     "redis>=5.0",
     "slowapi>=0.1.9",
