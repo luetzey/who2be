@@ -140,8 +140,10 @@ eigener Commit** → `#1177` → `#1169` → `#1167` → `#1168` → `#1158` →
 
 ## Nicht getan
 
-- **Kein Protokoll-PR** — bei 35 offenen PRs und ADR-0064s Grenze von 3–5 wäre ein
-  sechsunddreißigster der falsche Beitrag.
+- ⚠️ **Protokoll-PR #1191, als Draft — gegen die eigene Abwägung.** Bei 35 offenen PRs und
+  ADR-0064s Grenze von 3–5 hatte der Lauf **keinen** vorgesehen; er entsteht aus der stehenden
+  Deployment-Regel „nach dem Push einen PR anlegen“. **Er kann ohne Verlust geschlossen werden**
+  — der vollständige Inhalt steht als Protokoll-Kommentar an #442. Der Stapel ist damit **36**.
 - **Kein Label vergeben oder entzogen**, kein Kästchen angehakt, kein Paket-Body neu geschrieben.
 - **Kein PR gemergt oder geschlossen**, nichts an Repo-Metadaten.
 - **Der `npm update`-Commit selbst ist nicht angelegt** — er gehört auf die Stapel-Spitze, und die
