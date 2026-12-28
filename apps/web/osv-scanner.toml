@@ -6,8 +6,157 @@
 # without an expiry date; when it expires the scan turns red again and the
 # finding has to be re-evaluated with current data.
 #
-# No exceptions are active. glob and minimatch are forced to their fixed
-# majors by the "overrides" block in package.json; the only remaining
-# minimatch@3.1.5 (pinned for eslint-plugin-jsx-a11y, which breaks on 11) is
-# outside the corrected range of GHSA-g3hv-75wg-m249 (>=7.0.0 <11.0.1, OSV
-# record modified 2026-11-04).
+# glob, minimatch and cross-spawn are forced to fixed versions by the
+# "overrides" block in package.json; the only remaining minimatch@3.1.5
+# (pinned for eslint-plugin-jsx-a11y, which breaks on 11) is outside the
+# corrected range of GHSA-g3hv-75wg-m249 (>=7.0.0 <11.0.1).
+#
+# Active exceptions: tar@7.5.21 (all entries below, card t_6e154edc).
+# - Path: license-checker-rseidelsohn@5.0.1 (pins @npmcli/arborist 9.6.0)
+#   -> pacote@21.5.1 and @npmcli/run-script@10.0.4 -> node-gyp@12.4.0 -> tar.
+#   Dev-only: the license gate. The production image is nginx and receives
+#   only /app/dist from the builder stage (apps/web/Dockerfile), so tar is
+#   not in the prod image and never extracts untrusted archives at runtime.
+# - Every advisory is fixed only in tar 8.x. An override to tar 8 is NOT
+#   viable: tar 8 returns a WHATWG ReadableStream from c(), and pacote's
+#   DirFetcher calls tar.c(...).on(...) -> "TypeError: tar.c(...).on is not a
+#   function" (reproduced locally). Even pacote 22.0.2 still declares
+#   tar ^7.4.3.
+# - tar 7.5.22..7.5.24 is not better: it adds four advisories introduced in
+#   7.5.22 (GHSA-25mm-r35j-6hgm, GHSA-6wwr-g865-f46r, GHSA-72fp-85cc-g945,
+#   GHSA-98v3-7xjr-fg83), so the lockfile stays on 7.5.21.
+# Re-check by the expiry date: a license-checker-rseidelsohn release on
+# arborist 10 / pacote with tar 8 support removes the whole block.
+
+[[IgnoredVulns]]
+id = "GHSA-343g-5v7x-x325"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-3wwj-8j6r-q339"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-4pf9-5fpx-xmr6"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-5qxq-cgm8-6j7r"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-7c32-79xj-j3jp"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-9239-v992-p74f"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-9hmx-4f52-v64x"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-ffhw-4r4q-5cwv"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-gvrf-jx37-rjv5"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-hqgx-p3r3-2cfg"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-jmj2-9c5q-vw73"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-mhqm-9wj8-w7r4"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-mpg7-vg3p-wc3m"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-p96f-8xj2-g85p"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-ph3c-p786-j4rp"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-qv2w-fc3h-pm27"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-rgjp-p5j7-w36x"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-wpwg-r92p-fjjh"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
+
+[[IgnoredVulns]]
+id = "GHSA-xm6h-2993-3ch9"
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = """tar@7.5.21: dev-only, nicht im Prod-Image. Comes in via \
+license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; fixed \
+only in tar 8, which pacote cannot run (see header). Re-check by the expiry date."""
