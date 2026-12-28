@@ -6,3 +6,7 @@
   OSV exceptions until 2027-01-31: it only enters through
   `license-checker-rseidelsohn` (pacote, node-gyp), is not in the production
   image, and every fix lives in tar 8, which pacote cannot run yet.
+  The API lock moves `pypdf` from 6.21.4 to 7.4.2 (CVE-2026-150312 /
+  GHSA-vxwm-8m4v-3m2w, memory exhaustion via a crafted CMap during PDF
+  ingest). This takes over pypdf 7 from #1185. The `pypdf>=5` constraint is
+  unchanged.
